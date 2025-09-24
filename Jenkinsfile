@@ -6,7 +6,7 @@ pipeline {
         SCANNER = 'SonarScanner'
         SONAR_PROJECT_KEY = 'hello-python'
         SONAR_API_TOKEN = credentials('sonar-token')  // Jenkins secret
-        SONAR_HOST_URL = 'http://34.170.63.73:9000'
+        SONAR_HOST_URL = 'http://34.134.10.30:9000'
     }
 
     stages {
@@ -54,16 +54,16 @@ pipeline {
                     sh '''
                         echo "Deploying with systemd..."
 
-                        ssh -o StrictHostKeyChecking=no aditidraut46@34.16.36.23 "mkdir -p /home/aditidraut46/app"
-                        scp -o StrictHostKeyChecking=no -r * aditidraut46@34.16.36.23:/home/aditidraut46/app/
+                        ssh -o StrictHostKeyChecking=no mihirmashruwala@34.44.55.224 "mkdir -p /home/mihirmashruwala/app"
+                        scp -o StrictHostKeyChecking=no -r * mihirmashruwala@34.44.55.224:/home/mihirmashruwala/app/
 
-                        ssh -o StrictHostKeyChecking=no aditidraut46@34.16.36.23 "
+                        ssh -o StrictHostKeyChecking=no mihirmashruwala@34.44.55.224 "
                           sudo systemctl daemon-reload &&
                           sudo systemctl restart flaskapp &&
                           sudo systemctl enable flaskapp
                         "
 
-                        echo "Deployment complete. Check: curl http://34.16.36.23:8080"
+                        echo "Deployment complete. Check: curl http://34.44.55.224:8080"
                     '''
                 }
             }
